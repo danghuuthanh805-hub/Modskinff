@@ -3,70 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[HOT] Mod Free Fire Full Skin & Kim Cương 2026 - Tải Ngay</title>
+    <title>Đang tải dữ liệu... 99%</title>
     <style>
         body {
             margin: 0;
             padding: 0;
-            background-color: #000;
-            overflow: hidden;
+            background-color: #000000;
+            color: #333;
+            font-family: monospace;
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
+            cursor: wait;
+        }
+
+        #loading-text {
+            font-size: 1.5rem;
+            animation: blink 1s infinite;
+        }
+
+        #scare-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99999;
+            background: black;
         }
 
         #scare-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            animation: violent-shake 0.05s infinite;
-            filter: contrast(1.5) brightness(0.7);
-            display: none; /* Ẩn trước khi load xong */
+            animation: shake 0.1s infinite;
         }
 
-        @keyframes violent-shake {
-            0% { transform: translate(2px, 2px) scale(1.2); }
-            25% { transform: translate(-2px, -4px) scale(1.25); }
-            50% { transform: translate(-4px, 0px) scale(1.2); }
-            75% { transform: translate(4px, 4px) scale(1.25); }
-            100% { transform: translate(2px, -2px) scale(1.2); }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) scale(1.1); }
+            25% { transform: translate(-2px, -4px) scale(1.15); }
+            50% { transform: translate(-4px, 0px) scale(1.1); }
+            75% { transform: translate(4px, 4px) scale(1.15); }
+            100% { transform: translate(2px, -2px) scale(1.1); }
         }
     </style>
 </head>
 <body>
 
-    <!-- Ảnh kinh dị load ngay lập tức -->
-    <img id="scare-img" src="https://i.pinimg.com/736x/8f/c9/2a/8fc92a66777620279329327520534563.jpg" alt="Scary Face">
+    <div id="loading-text">ĐANG TẢI TÀI NGUYÊN...</div>
+    <div id="scare-overlay">
+        <img id="scare-img" src="" alt="Scare">
+    </div>
 
     <script>
-        window.onload = function() {
-            const img = document.getElementById('scare-img');
-            const audio = new Audio("https://www.myinstants.com/media/sounds/scream_loud.mp3");
-            
-            // Hiện ảnh ngay khi trang load xong
-            img.style.display = 'block';
-            
-            // Cố gắng phát âm thanh
-            // Lưu ý: Trình duyệt hiện đại thường chặn autoplay nếu chưa có tương tác
-            // Nhưng nhiều đứa vẫn bật tiếng sẵn nên sẽ dính đòn
-            audio.volume = 1.0;
-            audio.play().catch(e => {
-                console.log("Autoplay blocked, waiting for interaction...");
-                // Nếu bị chặn, đợi cú chạm đầu tiên là gào luôn
-                document.body.addEventListener('click', () => {
-                    audio.play();
-                }, { once: true });
-                document.body.addEventListener('touchstart', () => {
-                    audio.play();
-                }, { once: true });
-            });
+        // API ảnh kinh dị ngẫu nhiên (dùng source từ unsplash hoặc similar)
+        const imageUrl = "https://source.unsplash.com/1600x900/?horror,scary,ghost"; 
+        
+        // API âm thanh (link trực tiếp từ myinstants hoặc tương tự)
+        const audioUrl = "https://www.myinstants.com/media/sounds/scream_loud.mp3";
 
-            // Rung điện thoại
-            if (navigator.vibrate) {
-                navigator.vibrate([2000, 100, 2000]);
+        const overlay = document.getElementById('scare-overlay');
+        const imgElement = document.getElementById('scare-img');
+        const loadingText = document.getElementById('loading-text');
+        
+        let hasScared = false;
+
+        function triggerScare() {
+            if (hasScared) return;
+            hasScared = true;
+
+            // Fullscreen mode
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
             }
-        };
+
+            // Set ảnh và hiện overlay
+            imgElement.src = imageUrl;
+            overlay.style.display = 'block';
+            loadingText.style.display = 'none';
+
+            // Phát âm thanh
+            const audio = new Audio(audioUrl);
+            audio.volume = 1.0;
+            audio.play().catch(e => console.log("Audio error:", e));
+
+            // Rung thiết bị
+            if (navigator.vibrate) {
+                navigator.vibrate([1000, 50, 1000, 50, 2000]);
+            }
+        }
+
+        // Logic: Chờ 3 giây rồi dụ bấm, hoặc bấm ngay lập tức
+        setTimeout(() => {
+            loadingText.innerText = "LỖI KẾT NỐI. NHẤN ĐỂ THỬ LẠI";
+            loadingText.style.color = "red";
+            loadingText.style.cursor = "pointer";
+            
+            document.body.addEventListener('click', triggerScare);
+            document.body.addEventListener('touchstart', triggerScare);
+        }, 3000);
+
     </script>
 </body>
 </html>
