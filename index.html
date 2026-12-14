@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mod Skin FF Ulimited</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #intro {
+            text-align: center;
+            z-index: 10;
+            transition: opacity 0.5s;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        #scare-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #scare-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: shake 0.1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <h1>Bạn có dám nhìn vào màn hình không?</h1>
+        <p>Nhấn nút bên dưới để bắt đầu trải nghiệm...</p>
+        <button class="btn" onclick="startScare()">XEM NGAY</button>
+    </div>
+
+    <div id="scare-container">
+        <img id="scare-img" src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=2037&auto=format&fit=crop" alt="Scary Face">
+    </div>
+
+    <script>
+        // Audio base64 ngắn gọn (tiếng hét) để tránh load chậm
+        // Bạn có thể thay thế bằng link mp3 khác nếu muốn
+        const screamSound = "data:audio/wav;base64,UklGRiQAAAAAQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; 
+        
+        // Lưu ý: Base64 trên là placeholder rỗng để code chạy được.
+        // Để có tiếng hét thật, bạn cần tìm file .wav tiếng hét, convert sang base64 và dán vào đây.
+        // Hoặc dùng link trực tiếp nếu hosting cho phép.
+        
+        function startScare() {
+            const intro = document.getElementById('intro');
+            const scareContainer = document.getElementById('scare-container');
+            const audio = new Audio();
+            
+            // Link tiếng hét kinh dị từ nguồn mở
+            audio.src = "https://www.myinstants.com/media/sounds/scream_loud.mp3"; 
+            
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                scareContainer.style.display = 'flex';
+                
+                // Phát âm thanh
+                audio.volume = 1.0;
+                audio.play().catch(e => console.log("Autoplay blocked", e));
+                
+                // Rung màn hình điện thoại nếu hỗ trợ
+                if (navigator.vibrate) {
+                    navigator.vibrate([500, 100, 500, 100, 1000]);
+                }
+            }, 500);
+        }
+    </script>
+</body>
+  </html>
